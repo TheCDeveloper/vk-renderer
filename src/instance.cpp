@@ -8,6 +8,7 @@
 
 struct GPUInstance::Internal {
     VkInstance instance;
+    std::vector<GPUDevice> gpus;
 };
 
 
@@ -47,6 +48,30 @@ GPUInstance::~GPUInstance() {
 }
 
 
-void GPUInstance::selectPhysicalGPU() {
+GPUDevice &GPUInstance::selectPhysicalGPU() {
+    uint32_t count;
+    vkEnumeratePhysicalDevices(internal_->instance, &count, nullptr);
+    std::vector<VkPhysicalDevice> gpus(count);
+    vkEnumeratePhysicalDevices(internal_->instance, &count, gpus.data());
+
+    if (count == 0) {
+        throw std::runtime_error("No GPUs supporting Vulkan found!");
+    }
+
+    for (const auto &gpu : gpus) {
+        internal_->gpus.emplace_back(gpu);
+    }
+
+    return *internal_->gpus.begin();
+}
+
+
+struct GPUDevice::Internal {
+    
+};
+
+
+GPUDevice::GPUDevice(VkPhysicalDevice device)
+    : internal_(new Internal()) {
 
 }
