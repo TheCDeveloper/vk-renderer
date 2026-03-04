@@ -16,7 +16,7 @@ GPUInstance::GPUInstance(void *sdlWindow)
 
     SDL_Window *window = static_cast<SDL_Window *>(sdlWindow);
 
-    size_t requiredExtCount;
+    uint32_t requiredExtCount;
     const char *const *requiredExt = SDL_Vulkan_GetInstanceExtensions(&requiredExtCount);
 
 
